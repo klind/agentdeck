@@ -1,0 +1,412 @@
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* ════════════════════════════════════════════════════════════════════
+   Theme system — two designs × two modes on one semantic layer.
+   <html data-theme="magma|cobalt" data-mode="dark|light">
+   Components consume only the variables + component classes below.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── MAGMA — industrial heat: true black, molten orange ── */
+:root,
+[data-theme="magma"][data-mode="dark"] {
+  --bg: #080808;
+  --bg-glow:
+    radial-gradient(1000px 480px at 50% -12%, rgb(255 106 0 / 0.14) 0%, transparent 68%),
+    radial-gradient(700px 380px at 88% 112%, rgb(255 106 0 / 0.06) 0%, transparent 60%);
+  --surface: #111010;
+  --surface-2: #1a1816;
+  --line: #272320;
+  --line-strong: #3d342b;
+  --text-1: #f7f1ea;
+  --text-2: #b0a698;
+  --text-3: #6e655a;
+  --accent: #ff6a00;
+  --on-accent: #140a02;
+  --ok: #6fd07c;
+  --warn: #ffb020;
+  --danger: #ff4538;
+  --info: #ff9d57;
+  --busy: #ff6a00;
+  --font-display: "Chakra Petch", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --radius: 10px;
+  --radius-sm: 5px;
+  --shadow: 0 0 0 1px rgb(255 106 0 / 0.05), 0 14px 32px -16px rgb(0 0 0 / 0.9);
+  --row-hover: #151311;
+  --selected: rgb(255 106 0 / 0.1);
+}
+[data-theme="magma"][data-mode="light"] {
+  --bg: #faf7f3;
+  --bg-glow: radial-gradient(1000px 480px at 50% -12%, rgb(242 92 5 / 0.08) 0%, transparent 68%);
+  --surface: #ffffff;
+  --surface-2: #f3ede5;
+  --line: #e9e0d4;
+  --line-strong: #d3c4ae;
+  --text-1: #161310;
+  --text-2: #5f564a;
+  --text-3: #a4988a;
+  --accent: #f25c05;
+  --on-accent: #ffffff;
+  --ok: #338a3e;
+  --warn: #a87708;
+  --danger: #c52f24;
+  --info: #c2410c;
+  --busy: #f25c05;
+  --font-display: "Chakra Petch", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --radius: 10px;
+  --radius-sm: 5px;
+  --shadow: 0 1px 2px rgb(22 19 16 / 0.05), 0 10px 24px -14px rgb(22 19 16 / 0.14);
+  --row-hover: #f6f1ea;
+  --selected: rgb(242 92 5 / 0.1);
+}
+
+/* ── COBALT — refined editorial cool: serif voice, electric blue ── */
+[data-theme="cobalt"][data-mode="dark"] {
+  --bg: #0a0e1d;
+  --bg-glow:
+    radial-gradient(900px 420px at 18% -8%, rgb(79 124 255 / 0.12) 0%, transparent 65%),
+    radial-gradient(800px 420px at 90% 108%, rgb(56 189 248 / 0.07) 0%, transparent 65%);
+  --surface: #10172c;
+  --surface-2: #172038;
+  --line: #1f2a47;
+  --line-strong: #2e3d63;
+  --text-1: #e6ecfa;
+  --text-2: #94a3c7;
+  --text-3: #586a91;
+  --accent: #4f7cff;
+  --on-accent: #ffffff;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --danger: #fb6f6f;
+  --info: #38bdf8;
+  --busy: #38bdf8;
+  --font-display: "Chakra Petch", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --radius: 12px;
+  --radius-sm: 6px;
+  --shadow: 0 0 0 1px rgb(79 124 255 / 0.05), 0 14px 36px -18px rgb(0 0 0 / 0.75);
+  --row-hover: #141d34;
+  --selected: rgb(79 124 255 / 0.1);
+}
+[data-theme="cobalt"][data-mode="light"] {
+  --bg: #f5f8fd;
+  --bg-glow: radial-gradient(1100px 480px at 50% -12%, rgb(29 78 216 / 0.06) 0%, transparent 70%);
+  --surface: #ffffff;
+  --surface-2: #ebf1f9;
+  --line: #dde6f2;
+  --line-strong: #c0d0e8;
+  --text-1: #101828;
+  --text-2: #475572;
+  --text-3: #8c9cb8;
+  --accent: #1d4ed8;
+  --on-accent: #ffffff;
+  --ok: #15803d;
+  --warn: #a16207;
+  --danger: #b91c1c;
+  --info: #0369a1;
+  --busy: #1d4ed8;
+  --font-display: "Chakra Petch", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --radius: 12px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 10px 28px -16px rgb(16 24 40 / 0.12);
+  --row-hover: #f1f5fb;
+  --selected: rgb(29 78 216 / 0.07);
+}
+
+/* ── base ─────────────────────────────────────────────────────────── */
+/* Dark surfaces swallow the dimmest text tier — collapse it into the
+   secondary tone so ALL muted text (headers, paths, timestamps, ids)
+   reads at the same lighter color. Buttons carry their own colors. */
+[data-theme][data-mode="dark"] {
+  --text-3: var(--text-2);
+}
+
+html {
+  background: var(--bg);
+}
+body {
+  background: var(--bg-glow), var(--bg);
+  background-attachment: fixed;
+  color: var(--text-1);
+  font-family: var(--font-body);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ── component classes ────────────────────────────────────────────── */
+@layer components {
+  .wordmark {
+    font-family: var(--font-display);
+  }
+  [data-theme="magma"] .wordmark,
+  [data-theme="cobalt"] .wordmark {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  /* magma signature: forge-hot top edge on every panel */
+  [data-theme="magma"] .panel {
+    border-top: 2px solid var(--accent);
+  }
+
+  .th {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  /* status dot — colored via `color` on itself or a parent */
+  .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+  [data-theme="magma"][data-mode="dark"] .dot,
+  [data-theme="cobalt"][data-mode="dark"] .dot {
+    box-shadow: 0 0 8px color-mix(in srgb, currentColor 70%, transparent);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 1px 7px;
+    font-size: 10px;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+  }
+  [data-theme="magma"] .pill {
+    background: color-mix(in srgb, currentColor 13%, transparent);
+  }
+  [data-theme="cobalt"] .pill {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    border-radius: 9999px;
+    padding-inline: 9px;
+  }
+  .pill-neutral { color: var(--text-2); }
+  .pill-accent  { color: var(--accent); }
+  .pill-info    { color: var(--info); }
+  .pill-warn    { color: var(--warn); }
+  .pill-danger  { color: var(--danger); }
+  .pill-ok      { color: var(--ok); }
+
+  /* Buttons: one uniform size + shape everywhere; variants change color only.
+     Always look like buttons (border + fill), never like text links. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    height: 28px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    cursor: pointer;
+  }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+
+  /* every button is the same darkened accent with white text,
+     regardless of role (orange in magma, cobalt blue in cobalt) */
+  .btn-solid,
+  .btn-outline,
+  .btn-warn,
+  .btn-danger {
+    background: color-mix(in srgb, var(--accent) 72%, black);
+    border-color: color-mix(in srgb, var(--accent) 72%, black);
+    color: #ffffff;
+  }
+  .btn:not(:disabled):hover {
+    filter: brightness(1.12);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  .input {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--text-1);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    padding: 4px 8px;
+    outline: none;
+  }
+  .input::placeholder { color: var(--text-3); }
+  .input:focus { border-color: var(--accent); }
+
+  .ctx-track {
+    height: 5px;
+    border-radius: 9999px;
+    background: var(--surface-2);
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .ctx-fill { display: block; height: 100%; border-radius: inherit; }
+
+  /* toggle switch — accent-filled when on */
+  .toggle {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .toggle::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: var(--text-3);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+  .toggle[aria-checked="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .toggle[aria-checked="true"]::after {
+    transform: translateX(16px);
+    background: #ffffff;
+  }
+
+  /* hover tooltip — put .tip + data-tip="..." on any element */
+  .tip {
+    position: relative;
+  }
+  .tip::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 0;
+    width: 270px;
+    background: var(--surface-2);
+    color: var(--text-1);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.45;
+    white-space: normal;
+    text-transform: none;
+    letter-spacing: normal;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease;
+    pointer-events: none;
+    z-index: 40;
+  }
+  .tip::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 12px;
+    border: 5px solid transparent;
+    border-top-color: var(--line-strong);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease;
+    pointer-events: none;
+    z-index: 41;
+  }
+  .tip:hover::after,
+  .tip:hover::before {
+    opacity: 1;
+    visibility: visible;
+  }
+  /* .tip-down — opens below the element, for tips near the top of the viewport */
+  .tip-down::after {
+    bottom: auto;
+    top: calc(100% + 9px);
+    left: auto;
+    right: 0;
+  }
+  .tip-down::before {
+    bottom: auto;
+    top: calc(100% + 4px);
+    border-top-color: transparent;
+    border-bottom-color: var(--line-strong);
+  }
+
+  /* theme / mode switchers */
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .seg button {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    color: var(--text-3);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button:hover { color: var(--text-1); }
+  .seg button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+/* Needs attention heading: a strong amber blink so open issues are hard to miss */
+@keyframes attention-flash {
+  0%, 100% { background: transparent; color: var(--text-1); }
+  50% { background: color-mix(in srgb, var(--warn) 85%, transparent); color: #000; }
+}
+.attention-flash {
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin-left: -8px;
+  animation: attention-flash 1s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .attention-flash { animation: none; background: color-mix(in srgb, var(--warn) 85%, transparent); color: #000; }
+}
+.attention-flash .pill { color: inherit; border-color: currentColor; }
+
+/* a project row picked from Needs attention: amber highlight that fades out */
+@keyframes row-flash {
+  0%, 40% { background: color-mix(in srgb, var(--warn) 35%, transparent); }
+  100% { background: transparent; }
+}
+.row-flash { animation: row-flash 2.5s ease-out; }

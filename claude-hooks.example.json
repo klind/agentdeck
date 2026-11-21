@@ -1,0 +1,29 @@
+{
+  "_comment": "Merge the `hooks` block into ~/.claude/settings.json (global) or <project>/.claude/settings.json. This makes Claude Code POST lifecycle events to the agentdeck server. Field/event names may vary by Claude Code version; confirm against `claude --help` / your version's docs and adjust matchers as needed.",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "http", "url": "http://localhost:4000/hooks/SessionStart", "timeout": 5 }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "http", "url": "http://localhost:4000/hooks/SessionEnd", "timeout": 5 }] }
+    ],
+    "SubagentStart": [
+      { "hooks": [{ "type": "http", "url": "http://localhost:4000/hooks/SubagentStart", "timeout": 5 }] }
+    ],
+    "SubagentStop": [
+      { "hooks": [{ "type": "http", "url": "http://localhost:4000/hooks/SubagentStop", "timeout": 5 }] }
+    ],
+    "PreToolUse": [
+      { "matcher": "*", "hooks": [{ "type": "http", "url": "http://localhost:4000/hooks/PreToolUse", "timeout": 5 }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "*", "hooks": [{ "type": "http", "url": "http://localhost:4000/hooks/PostToolUse", "timeout": 5 }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "http", "url": "http://localhost:4000/hooks/Stop", "timeout": 5 }] }
+    ],
+    "Notification": [
+      { "hooks": [{ "type": "http", "url": "http://localhost:4000/hooks/Notification", "timeout": 5 }] }
+    ]
+  }
+}
