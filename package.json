@@ -12,7 +12,13 @@
     "dev:server": "npm run dev -w server",
     "dev:client": "npm run dev -w client",
     "build": "npm run build -w server && npm run build -w client",
-    "test": "npm run test -w server"
+    "start": "npm run build && npm run start -w server",
+    "test": "npm run test -w server",
+    "service:install": "sh scripts/service.sh install",
+    "service:uninstall": "sh scripts/service.sh uninstall",
+    "service:restart": "sh scripts/service.sh restart",
+    "service:status": "sh scripts/service.sh status",
+    "service:logs": "sh scripts/service.sh logs"
   },
   "devDependencies": {
     "concurrently": "^10.0.3"

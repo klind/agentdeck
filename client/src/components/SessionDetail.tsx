@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { AgentInfo } from "../types";
 import { shortModel } from "./AgentTable";
 
-const API = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:4000";
+import { API } from "../config";
 
 interface DetailEvent {
   ts?: string;

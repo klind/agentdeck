@@ -1,7 +1,7 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { ContextCell, fmtWindow, shortModel } from "./AgentTable";
 
-const API = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:4000";
+import { API } from "../config";
 
 interface RemoteAgent {
   sessionId?: string;

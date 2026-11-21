@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { AgentEvent, AgentInfo, WsMessage } from "./types";
 
-const WS_URL = (import.meta.env.VITE_WS_URL as string | undefined) ?? "ws://localhost:4000/ws";
+import { WS_URL } from "./config";
 
 /**
  * Connects to the server's WebSocket, auto-reconnecting on drop. Maintains the

@@ -8,7 +8,7 @@ import { SetupInfo } from "./components/SetupInfo";
 import { ProjectsOverview } from "./components/ProjectsOverview";
 import type { AgentInfo } from "./types";
 
-const API = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:4000";
+import { API } from "./config";
 
 const THEMES = ["magma", "cobalt"] as const;
 type Theme = (typeof THEMES)[number];
@@ -205,7 +205,7 @@ export default function App() {
     <div className="min-h-screen">
       <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-[var(--line)] px-6 py-4">
         <div className="flex items-baseline gap-3">
-          <h1 className="wordmark text-xl text-[var(--text-1)]">Agent Monitor</h1>
+          <h1 className="wordmark text-xl text-[var(--text-1)]">agentdeck</h1>
           <SetupInfo />
         </div>
         <div className="flex flex-wrap items-center gap-4">

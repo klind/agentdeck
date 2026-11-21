@@ -1,5 +1,8 @@
 import "./env.js"; // must stay first: loads .env before other modules read process.env
+import fs from "node:fs";
 import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import express from "express";
 import { WebSocketServer } from "ws";
 import { bus } from "./bus.js";
@@ -55,6 +58,16 @@ registerSetupRoutes(app);
 registerRepoRoutes(app);
 registerCleanupRoute(app);
 
+// The built web app (client/dist, made by `npm start` / `npm run build`).
+// Served from the same port, so the UI needs no CORS. In `npm run dev` this
+// folder may be missing or stale; Vite serves the UI on :5173 instead.
+const CLIENT_DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../client/dist");
+const hasClient = fs.existsSync(path.join(CLIENT_DIST, "index.html"));
+if (hasClient) {
+  app.use(express.static(CLIENT_DIST));
+  app.get("/", (_req, res) => res.sendFile(path.join(CLIENT_DIST, "index.html")));
+}
+
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: "/ws" });
 
@@ -69,7 +82,9 @@ startPoller();
 // Feed 3: tail ~/.claude/projects/**/*.jsonl for activity
 startJsonlTailer();
 
-server.listen(PORT, () => {
+// localhost only: this server reads your Claude data and can drive agents.
+server.listen(PORT, "127.0.0.1", () => {
+  if (hasClient) console.log(`[agentdeck] app   : http://localhost:${PORT}`);
   console.log(`[agentdeck] http  : http://localhost:${PORT}`);
   console.log(`[agentdeck] ws    : ws://localhost:${PORT}/ws`);
   console.log(`[agentdeck] hooks : POST http://localhost:${PORT}/hooks/:event`);

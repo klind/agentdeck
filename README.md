@@ -39,16 +39,45 @@ npm install
 ```
 
 ```bash
+npm start
+```
+
+Then open **http://localhost:4000**.
+
+`npm start` builds the web app and runs one server on port 4000 that serves both the dashboard
+and its data. Sessions appear as soon as you use Claude Code. Stop it with Ctrl+C.
+
+### Keep it running in the background (macOS)
+
+To have it start at login and restart if it crashes, install it as a launchd service:
+
+```bash
+npm run service:install
+```
+
+It runs `npm start` from your clone with the `PATH` of the shell you installed it from (so it
+finds `node`, `claude`, `git` and `gh`), and logs to `~/Library/Logs/agentdeck.log`.
+
+| Command | What it does |
+|---|---|
+| `npm run service:status` | shows whether it is running |
+| `npm run service:logs` | follows the log |
+| `npm run service:restart` | rebuilds and restarts, for example after `git pull` |
+| `npm run service:uninstall` | stops it and removes it |
+
+If you later install `claude` or `gh` somewhere new, run `npm run service:install` again so the
+service picks up your new `PATH`.
+
+### Working on the code
+
+```bash
 npm run dev
 ```
 
-Then open **http://localhost:5173**.
-
-`npm run dev` starts the server on port 4000 and the web app on port 5173 together.
-Port 5173 must be free: the server only accepts the UI from that port, so Vite stops with an
-error instead of picking another one.
-
-That is all you need for the basics. Sessions appear as soon as you use Claude Code.
+Then open **http://localhost:5173**. This runs the server on port 4000 with auto-restart and the
+web app on port 5173 with hot reload. Port 5173 must be free: the server only accepts the dev UI
+from that port, so Vite stops with an error instead of picking another one. Stop the background
+service first if it is installed, since both use port 4000.
 
 ## Optional extras
 
@@ -81,7 +110,7 @@ Everything has a working default. The most useful ones:
 |---|---|---|
 | `CLAUDE_BIN` | `claude` | `claude` is not on the server's `PATH` |
 | `GH_BIN` | `gh` | `gh` is installed somewhere unusual |
-| `PORT` | `4000` | port 4000 is taken (then also set `VITE_API_URL` and `VITE_WS_URL`) |
+| `PORT` | `4000` | port 4000 is taken (also change the port in the statusline script and hooks; for `npm run dev`, set `VITE_API_URL` and `VITE_WS_URL` too) |
 | `CLAUDE_CONFIG_DIR` | `~/.claude` | your Claude config lives elsewhere |
 
 There is also an optional remote Mac panel (`REMOTE_AGENT_HOST`, `REMOTE_AGENT_USER`) for driving
@@ -93,7 +122,7 @@ can ignore it.
 ```bash
 npm run dev:server   # server only (port 4000, restarts on code changes)
 npm run dev:client   # web app only (port 5173)
-npm run build        # production build of both
+npm run build        # build both without starting
 npm test             # server tests
 ```
 
@@ -108,7 +137,7 @@ Claude Code ──HTTP hooks──┐
 ```
 
 - **client/**: React 19, Vite, Tailwind v4 (TypeScript)
-- **server/**: Node, Express, `ws` (TypeScript, ESM, run with `tsx`)
+- **server/**: Node, Express, `ws` (TypeScript, ESM; `tsx` in dev, compiled with `tsc` for `npm start`)
 
 ### Data feeds
 
@@ -141,5 +170,6 @@ table show a partial cost marked `≥$`. When the statusline is set up, its exac
   kill button.
 - **Background sessions show details only once they have a transcript.** Blocked sessions (for
   example one sitting in `/agents`) have none yet.
-- **Keep the server on localhost.** It reads your local Claude data and can talk to your account's
-  usage endpoint. Do not expose port 4000 to a network.
+- **Local only by design.** The server listens on `127.0.0.1`, so other machines on your network
+  can't reach it. It reads your local Claude data and can talk to your account's usage endpoint,
+  so don't put it behind a proxy or tunnel.
