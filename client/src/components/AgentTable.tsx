@@ -143,7 +143,10 @@ function AgentRow({
   const live = LIVE.has((agent.state ?? "").toLowerCase());
   const started = ago(agent.startedAt);
   const model = shortModel(d?.model);
-  const detail = d?.activity ?? d?.lastPrompt;
+  // Activity describes what the agent is doing right now, so a session that is not
+  // busy shows none. The exception is "user input": the agent is waiting on you.
+  const activity = live || d?.activity === "user input" ? d?.activity : undefined;
+  const detail = live ? (activity ?? d?.lastPrompt) : activity;
 
   return (
     <tr
@@ -240,7 +243,7 @@ function AgentRow({
       <Td className="max-w-xs">
         {detail ? (
           <div className="flex items-start gap-1.5" title={detail}>
-            {d?.activity && (
+            {activity && (
               <span
                 className={`flex h-5 items-center ${live ? "animate-pulse" : ""}`}
                 style={{ color: live ? "var(--busy)" : "var(--text-3)" }}
