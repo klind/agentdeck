@@ -169,6 +169,39 @@ function fetchPullRequests(root: string): Promise<RawPr[]> {
   });
 }
 
+/**
+ * The newest pull request opened from one branch, for branches the recent PR
+ * list does not reach (a busy repo's 300 newest PRs can cover only a week or
+ * two). Hits and misses are both cached, so a branch that never had a PR costs
+ * one GitHub call per PR_TTL_MS.
+ */
+function pullRequestForBranch(root: string, branch: string): Promise<RawPr | undefined> {
+  const key = `${root}\0${branch}`;
+  const hit = branchPrCache.get(key);
+  if (hit && Date.now() - hit.ts <= PR_TTL_MS) return Promise.resolve(hit.data);
+  return new Promise((resolve) => {
+    execFile(
+      GH_BIN,
+      ["pr", "list", "--state", "all", "--head", branch, "--limit", "1", "--json", "number,state,url,headRefName,headRefOid,mergedAt"],
+      { cwd: root, timeout: 20_000, maxBuffer: 1024 * 1024 },
+      (err, stdout) => {
+        // on a failed call keep the previous answer and don't cache the failure
+        if (err) return resolve(hit?.data);
+        let data: RawPr | undefined;
+        try {
+          data = (JSON.parse(stdout) as RawPr[])[0];
+        } catch {
+          return resolve(hit?.data);
+        }
+        branchPrCache.set(key, { ts: Date.now(), data });
+        resolve(data);
+      },
+    );
+  });
+}
+
+const branchPrCache = new Map<string, { ts: number; data: RawPr | undefined }>();
+
 async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
   const out: R[] = new Array(items.length);
   let next = 0;
@@ -353,8 +386,20 @@ async function inspectRepo(root: string, lastSessionAt: number): Promise<RepoInf
       for (const b of repo.branches) b.merged = b.name !== repo.defaultBranch && merged.has(b.name);
     }
     const prs = await prsPromise;
+    // only ask GitHub per branch when the repo is on GitHub (the list came back)
+    // and the branch still has work that the list cannot explain
+    const olderPrs = new Map<string, RawPr>();
+    if (prs.length) {
+      const missing = repo.branches.filter(
+        (b) => b.name !== repo.defaultBranch && !b.merged && !prs.some((p) => p.headRefName === b.name),
+      );
+      await mapLimit(missing, 4, async (b) => {
+        const pr = await pullRequestForBranch(root, b.name);
+        if (pr) olderPrs.set(b.name, pr);
+      });
+    }
     for (const b of repo.branches) {
-      const pr = prs.find((p) => p.headRefName === b.name);
+      const pr = prs.find((p) => p.headRefName === b.name) ?? olderPrs.get(b.name);
       if (pr) {
         const mergedAt = pr.mergedAt ? Date.parse(pr.mergedAt) : undefined;
         b.pr = {
